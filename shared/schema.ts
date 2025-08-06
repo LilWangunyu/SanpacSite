@@ -100,7 +100,14 @@ export const insertTicketSchema = createInsertSchema(tickets).omit({
   closedAt: true,
 });
 
-export const updateTicketSchema = insertTicketSchema.partial();
+export const updateTicketSchema = insertTicketSchema.partial().extend({
+  authorizedAt: z.date().optional(),
+  startedAt: z.date().optional(),
+  completedAt: z.date().optional(),
+  reviewedAt: z.date().optional(),
+  approvedAt: z.date().optional(),
+  closedAt: z.date().optional(),
+});
 
 // Types
 export type InsertUser = z.infer<typeof insertUserSchema>;

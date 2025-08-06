@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link } from "wouter";
 import { ArrowLeft, User, AlertTriangle } from "lucide-react";
+import sanpacLogo from "@assets/download_1754462508136.png";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import TicketModal from "@/components/ticket-modal";
@@ -23,6 +24,9 @@ export default function Operator() {
               </Link>
               <div className="h-6 w-px bg-gray-300" />
               <div className="flex items-center space-x-3">
+                <div className="bg-white p-1 rounded-lg shadow-sm border mr-2">
+                  <img src={sanpacLogo} alt="SANPAC" className="w-8 h-6 object-contain" />
+                </div>
                 <div className="bg-blue-100 p-2 rounded-lg">
                   <User className="w-6 h-6 text-blue-600" />
                 </div>

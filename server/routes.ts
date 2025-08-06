@@ -76,6 +76,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Create new ticket
   app.post("/api/tickets", async (req, res) => {
     try {
+      // Convert timeOccurred string to Date if needed
+      if (req.body.timeOccurred && typeof req.body.timeOccurred === 'string') {
+        req.body.timeOccurred = new Date(req.body.timeOccurred);
+      }
       const ticketData = insertTicketSchema.parse(req.body);
       const ticket = await storage.createTicket(ticketData);
       

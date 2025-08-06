@@ -156,7 +156,7 @@ export class DatabaseStorage implements IStorage {
       query = query.where(and(...conditions));
     }
 
-    return query.orderBy(desc(tickets.createdAt));
+    return await query.orderBy(desc(tickets.createdAt));
   }
 
   async getTicketStats() {

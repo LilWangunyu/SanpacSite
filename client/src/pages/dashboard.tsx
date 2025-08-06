@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "wouter";
 import { Settings, Clock, User, Wrench, CheckCircle, Lightbulb, Building2, AlertTriangle, Calendar, TrendingUp, TrendingDown, Download, BarChart3 } from "lucide-react";
+import sanpacLogo from "@assets/download_1754462508136.png";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
@@ -92,8 +93,8 @@ export default function Dashboard() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-16">
             <div className="flex items-center space-x-4">
-              <div className="bg-sanpac-navy p-2 rounded-lg">
-                <Settings className="w-6 h-6 text-white" />
+              <div className="bg-white p-2 rounded-lg shadow-sm border">
+                <img src={sanpacLogo} alt="SANPAC Africa Limited" className="w-10 h-8 object-contain" />
               </div>
               <div>
                 <h1 className="text-xl font-bold text-gray-900">SANPAC Maintenance System</h1>
@@ -240,7 +241,12 @@ export default function Dashboard() {
             
             {/* Quick Export */}
             <div className="bg-gradient-to-r from-sanpac-navy to-blue-600 rounded-xl p-6 text-white">
-              <h3 className="text-lg font-semibold mb-4">Export Reports</h3>
+              <div className="flex items-center justify-between mb-4">
+                <h3 className="text-lg font-semibold">Export Reports</h3>
+                <div className="bg-white bg-opacity-20 p-1 rounded">
+                  <img src={sanpacLogo} alt="SANPAC" className="w-8 h-6 object-contain opacity-90" />
+                </div>
+              </div>
               <div className="space-y-3">
                 <Button
                   onClick={() => handleExport('pdf')}

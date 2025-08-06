@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "wouter";
 import { ArrowLeft, Building2, Download, Filter, Search, Calendar } from "lucide-react";
+import sanpacLogo from "@assets/download_1754462508136.png";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -58,6 +59,9 @@ export default function Director() {
               </Link>
               <div className="h-6 w-px bg-gray-300" />
               <div className="flex items-center space-x-3">
+                <div className="bg-white p-1 rounded-lg shadow-sm border mr-2">
+                  <img src={sanpacLogo} alt="SANPAC" className="w-8 h-6 object-contain" />
+                </div>
                 <div className="bg-yellow-100 p-2 rounded-lg">
                   <Building2 className="w-6 h-6 text-yellow-600" />
                 </div>
