@@ -1,0 +1,133 @@
+Based on the codebase analysis, here's a detailed breakdown of the SANPAC Maintenance System website:
+
+System Overview
+The SANPAC Maintenance System is a comprehensive workflow management application for handling maintenance tickets in an industrial environment. It supports two types of tickets: Breakdown (emergency repairs) and Planned Maintenance.
+
+Core Architecture
+Backend (index.js)
+Express.js server running on port 5000
+PostgreSQL database with fallback to in-memory storage
+Multer for file uploads (photos)
+RESTful API endpoints for all operations
+Automatic SMS notifications (simulated via console logs)
+Frontend Structure
+Five main HTML pages with shared CSS styling:
+
+User Interfaces
+1. Main Dashboard (index.html)
+Purpose: Central hub for creating tickets and viewing statistics
+Features:
+
+Statistics cards showing ongoing/closed/breakdown tickets
+Create new ticket form (breakdown or planned maintenance)
+Director login modal
+Ticket viewing functionality
+2. Operator Portal (operator.html)
+Purpose: For machine operators to report breakdowns
+Form Fields:
+
+Operator name
+Machine name
+Time problem occurred
+Issue type (electrical/mechanical/other)
+Problem description
+Photo upload capability
+3. Technician Portal (technician.html)
+Purpose: Dual-purpose for technicians
+Breakdown Mode:
+
+View breakdown ticket details
+Start/complete work tracking
+Work completion form with spare parts management
+Cost calculation
+Planned Maintenance Mode:
+
+Initial service planning form
+Machine details and scheduling
+Service type selection
+Work execution after authorization
+4. Team Leader Portal (team-leader.html)
+Purpose: Authorization and review functions
+Authorization Mode:
+
+Review breakdown reports or planned maintenance requests
+Authorize work to proceed
+Add authorization comments
+Review Mode:
+
+Review completed technician work
+Validate spare parts usage
+Approve for engineering review
+5. Engineer Portal (engineer.html)
+Purpose: Technical review by Plastics Engineer
+Features:
+
+Complete ticket summary view
+Technical review and comments
+Engineering approval for director closure
+6. Director Portal (director.html)
+Purpose: Executive dashboard and final approvals
+Features:
+
+Password-protected access (sanpacafrica)
+Complete ticket analytics and filtering
+PDF export functionality
+Google Sheets export
+Bulk ticket deletion
+Final ticket closure authority
+Comprehensive reporting tools
+Workflow Processes
+Breakdown Ticket Flow:
+Operator → Reports breakdown
+Team Leader → Authorizes repair work
+Technician → Performs repair work
+Team Leader → Reviews completed work
+Engineer → Technical review
+Director → Final approval and closure
+Planned Maintenance Flow:
+Technician → Creates maintenance plan
+Team Leader → Authorizes planned work
+Technician → Executes maintenance
+Engineer → Technical review
+Director → Final approval and closure
+Key Features
+Work Tracking System
+Shift Management: Automatic detection of Day Shift (7 AM - 6:30 PM) vs Night Shift (6:30 PM - 7 AM)
+Technician Tracking: Records who started and completed work
+Time Stamping: Full audit trail of all activities
+Spare Parts Management
+Individual part tracking with quantities and prices
+Source tracking (Main Store vs Outsourced)
+Automatic cost calculation
+KSh (Kenyan Shilling) currency support
+Reporting & Analytics
+Real-time dashboard statistics
+Date range filtering
+PDF report generation
+CSV export for Google Sheets
+Cost analysis and tracking
+Data Management
+PostgreSQL database with JSON fields for flexible data storage
+Automatic fallback to in-memory storage
+Complete audit history for each ticket
+Photo upload capability (5MB limit per file)
+Technical Implementation
+Styling System
+CSS custom properties for SANPAC branding colors
+Navy blue (#3b4bb8) and yellow (#fbbf24) color scheme
+Responsive grid layouts
+Professional card-based UI design
+Database Schema
+Key tables and fields:
+
+tickets: Main ticket data with JSONB fields for flexibility
+ticket_counter: Auto-incrementing ticket IDs (SAN0001, SAN0002, etc.)
+Support for operator_data, technician_data, team_leader_data, engineer_data
+Spare parts tracking and cost calculations
+Security Features
+Director password protection
+Role-based access control
+Input validation and sanitization
+File upload restrictions (images only)
+Current Status
+The system is fully functional with in-memory fallback due to PostgreSQL connection issues. All workflows are operational, and the system handles the complete maintenance ticket lifecycle from creation to closure with full audit trails and reporting capabilities.
