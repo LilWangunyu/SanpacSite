@@ -86,10 +86,28 @@ export class DatabaseStorage implements IStorage {
   }
 
   getCurrentShift(): string {
+    // Get current hour in East Africa Time using Intl API
     const now = new Date();
-    const hour = now.getHours();
-    // Day Shift: 7 AM - 6:30 PM, Night Shift: 6:30 PM - 7 AM
-    return (hour >= 7 && hour < 18.5) ? 'day' : 'night';
+    const formatter = new Intl.DateTimeFormat('en-US', {
+      timeZone: 'Africa/Nairobi',
+      hour: 'numeric',
+      minute: 'numeric',
+      hour12: false
+    });
+    
+    const timeString = formatter.format(now);
+    const [hourStr, minuteStr] = timeString.split(':');
+    const hour = parseInt(hourStr);
+    const minutes = parseInt(minuteStr);
+    
+    // Day Shift: 7:00 AM - 6:30 PM, Night Shift: 6:30 PM - 7:00 AM (EAT)
+    if (hour >= 7 && hour < 18) {
+      return 'day';
+    } else if (hour === 18 && minutes < 30) {
+      return 'day'; 
+    } else {
+      return 'night';
+    }
   }
 
   async createTicket(insertTicket: InsertTicket): Promise<Ticket> {
