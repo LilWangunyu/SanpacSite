@@ -133,9 +133,24 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
       const ticket = await storage.updateTicket(id, updates);
       
-      // Simulate SMS notification for status changes
+      // Send SMS notifications based on ticket type and status
       if (updates.status) {
-        console.log(`SMS: Ticket ${ticket.ticketNumber} status updated to ${updates.status}`);
+        let smsMessage = '';
+        switch (updates.status) {
+          case 'authorized':
+            const issueType = ticket.issueType || 'general';
+            if (issueType === 'electrical') {
+              smsMessage = `SMS to ELECTRICAL technicians: Ticket ${ticket.ticketNumber} authorized for ${ticket.machineName}. Estimated cost: KSh ${updates.teamLeaderData?.estimatedCost || 'TBD'}`;
+            } else if (issueType === 'mechanical') {
+              smsMessage = `SMS to MECHANICAL technicians: Ticket ${ticket.ticketNumber} authorized for ${ticket.machineName}. Estimated cost: KSh ${updates.teamLeaderData?.estimatedCost || 'TBD'}`;
+            } else {
+              smsMessage = `SMS to ALL technicians: Ticket ${ticket.ticketNumber} authorized for ${ticket.machineName}. Estimated cost: KSh ${updates.teamLeaderData?.estimatedCost || 'TBD'}`;
+            }
+            break;
+          default:
+            smsMessage = `SMS: Ticket ${ticket.ticketNumber} status updated to ${updates.status}`;
+        }
+        console.log(smsMessage);
       }
       
       res.json(ticket);

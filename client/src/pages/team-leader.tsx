@@ -50,18 +50,15 @@ export default function TeamLeader() {
 
   const authorizationMutation = useMutation({
     mutationFn: async (data: AuthorizationFormData & { ticketId: number }) => {
-      return apiRequest(`/api/tickets/${data.ticketId}`, {
-        method: 'PATCH',
-        body: JSON.stringify({
-          status: 'authorized',
-          teamLeaderData: {
-            authorizedBy: data.authorizedBy,
-            estimatedCost: data.estimatedCost,
-            assignedTechnician: data.assignedTechnician,
-            authorizationNotes: data.authorizationNotes,
-          },
+      return apiRequest('PATCH', `/api/tickets/${data.ticketId}`, {
+        status: 'authorized',
+        teamLeaderData: {
+          authorizedBy: data.authorizedBy,
+          estimatedCost: data.estimatedCost,
           assignedTechnician: data.assignedTechnician,
-        }),
+          authorizationNotes: data.authorizationNotes,
+        },
+        assignedTechnician: data.assignedTechnician,
       });
     },
     onSuccess: () => {
@@ -278,6 +275,9 @@ export default function TeamLeader() {
                 <CheckCircle className="w-5 h-5 text-green-600" />
                 <span>Authorize Work</span>
               </DialogTitle>
+              <div className="text-sm text-gray-600">
+                Complete the authorization form to approve this maintenance work and assign a technician.
+              </div>
             </DialogHeader>
             
             {selectedTicket && (
@@ -339,11 +339,12 @@ export default function TeamLeader() {
                         <FormItem>
                           <FormLabel className="flex items-center space-x-1">
                             <DollarSign className="w-4 h-4" />
-                            <span>Estimated Cost (KSh)</span>
+                            <span>Estimated Cost (KSh) - Stores Section Only</span>
                           </FormLabel>
                           <FormControl>
                             <Input type="number" placeholder="25000" {...field} />
                           </FormControl>
+                          <p className="text-xs text-gray-500">Cost estimate for stores/parts procurement only</p>
                           <FormMessage />
                         </FormItem>
                       )}
