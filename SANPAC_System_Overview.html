@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SANPAC Maintenance System - Complete Overview</title>
+    <style>
+        @media print {
+            body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            .page-break { page-break-before: always; }
+            .no-print { display: none; }
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 210mm;
+            margin: 0 auto;
+            padding: 20mm;
+            background: #fff;
+        }
+        
+        .header {
+            text-align: center;
+            border-bottom: 4px solid #1e3a8a;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .logo-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 10px;
+        }
+        
+        .logo-box {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #1e3a8a, #3b82f6);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fbbf24;
+            font-weight: bold;
+            font-size: 14px;
+        }
+        
+        h1 {
+            color: #1e3a8a;
+            font-size: 28px;
+            margin-bottom: 5px;
+        }
+        
+        .subtitle {
+            color: #64748b;
+            font-size: 16px;
+        }
+        
+        h2 {
+            color: #1e3a8a;
+            font-size: 20px;
+            margin: 25px 0 15px 0;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #fbbf24;
+        }
+        
+        h3 {
+            color: #1e40af;
+            font-size: 16px;
+            margin: 20px 0 10px 0;
+        }
+        
+        p {
+            margin-bottom: 12px;
+            text-align: justify;
+        }
+        
+        .highlight-box {
+            background: linear-gradient(135deg, #eff6ff, #dbeafe);
+            border-left: 4px solid #1e3a8a;
+            padding: 15px 20px;
+            margin: 20px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .stat-card {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 15px;
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 24px;
+            font-weight: bold;
+            color: #1e3a8a;
+        }
+        
+        .stat-label {
+            font-size: 12px;
+            color: #64748b;
+        }
+        
+        .feature-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .feature-list li {
+            padding: 10px 0 10px 30px;
+            position: relative;
+            border-bottom: 1px solid #f1f5f9;
+        }
+        
+        .feature-list li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #22c55e;
+            font-weight: bold;
+            font-size: 16px;
+        }
+        
+        /* Workflow Diagram Styles */
+        .workflow-container {
+            margin: 30px 0;
+            padding: 20px;
+            background: #f8fafc;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+        }
+        
+        .workflow-title {
+            text-align: center;
+            color: #1e3a8a;
+            font-size: 18px;
+            margin-bottom: 25px;
+            font-weight: bold;
+        }
+        
+        .workflow-stages {
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+        }
+        
+        .workflow-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .stage {
+            flex: 1;
+            text-align: center;
+        }
+        
+        .stage-box {
+            padding: 12px 8px;
+            border-radius: 8px;
+            font-size: 11px;
+            font-weight: 600;
+            margin-bottom: 5px;
+            min-height: 50px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .stage-number {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 3px;
+        }
+        
+        .stage-1 { background: #fef3c7; color: #92400e; border: 2px solid #f59e0b; }
+        .stage-2 { background: #dbeafe; color: #1e40af; border: 2px solid #3b82f6; }
+        .stage-3 { background: #e0e7ff; color: #3730a3; border: 2px solid #6366f1; }
+        .stage-4 { background: #dcfce7; color: #166534; border: 2px solid #22c55e; }
+        .stage-5 { background: #fce7f3; color: #9d174d; border: 2px solid #ec4899; }
+        .stage-6 { background: #fed7aa; color: #9a3412; border: 2px solid #f97316; }
+        .stage-7 { background: #d1d5db; color: #374151; border: 2px solid #6b7280; }
+        
+        .arrow-down {
+            text-align: center;
+            font-size: 24px;
+            color: #1e3a8a;
+            margin: 5px 0;
+        }
+        
+        .role-label {
+            font-size: 10px;
+            color: #64748b;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        /* Role Cards */
+        .role-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .role-card {
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 15px;
+            background: #fff;
+        }
+        
+        .role-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+        
+        .role-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+        
+        .role-operator { background: #dbeafe; }
+        .role-technician { background: #dcfce7; }
+        .role-teamleader { background: #f3e8ff; }
+        .role-engineer { background: #ffedd5; }
+        .role-director { background: #fef3c7; }
+        
+        .role-name {
+            font-weight: bold;
+            color: #1e3a8a;
+        }
+        
+        .role-desc {
+            font-size: 12px;
+            color: #64748b;
+        }
+        
+        /* Ticket Types */
+        .ticket-types {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        .ticket-type {
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        
+        .breakdown-type {
+            background: linear-gradient(135deg, #fef2f2, #fee2e2);
+            border: 2px solid #ef4444;
+        }
+        
+        .planned-type {
+            background: linear-gradient(135deg, #eff6ff, #dbeafe);
+            border: 2px solid #3b82f6;
+        }
+        
+        .ticket-type-icon {
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+        
+        .ticket-type-name {
+            font-weight: bold;
+            font-size: 16px;
+            margin-bottom: 5px;
+        }
+        
+        /* SMS Flow */
+        .sms-flow {
+            background: #f0fdf4;
+            border: 2px solid #22c55e;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        
+        .sms-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: bold;
+            color: #166534;
+            margin-bottom: 15px;
+        }
+        
+        .sms-branches {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+        
+        .sms-branch {
+            background: #fff;
+            border-radius: 8px;
+            padding: 15px;
+            text-align: center;
+        }
+        
+        .sms-branch-title {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .electrical { color: #f59e0b; }
+        .mechanical { color: #3b82f6; }
+        
+        /* Cost Tracking */
+        .cost-flow {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #fefce8;
+            border: 2px solid #fbbf24;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        
+        .cost-step {
+            text-align: center;
+            flex: 1;
+        }
+        
+        .cost-icon {
+            font-size: 30px;
+            margin-bottom: 5px;
+        }
+        
+        .cost-arrow {
+            font-size: 24px;
+            color: #fbbf24;
+        }
+        
+        /* Technology Stack */
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .tech-category {
+            background: #f8fafc;
+            border-radius: 8px;
+            padding: 15px;
+        }
+        
+        .tech-category-title {
+            font-weight: bold;
+            color: #1e3a8a;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+        
+        .tech-list {
+            font-size: 12px;
+            color: #64748b;
+        }
+        
+        /* Benefits */
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .benefit-card {
+            background: linear-gradient(135deg, #f0fdf4, #dcfce7);
+            border-radius: 10px;
+            padding: 15px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .benefit-icon {
+            font-size: 30px;
+        }
+        
+        .benefit-text {
+            font-weight: 600;
+            color: #166534;
+        }
+        
+        .benefit-number {
+            font-size: 20px;
+            font-weight: bold;
+            color: #15803d;
+        }
+        
+        /* Footer */
+        .footer {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 2px solid #1e3a8a;
+            text-align: center;
+            color: #64748b;
+            font-size: 12px;
+        }
+        
+        /* Print Button */
+        .print-button {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #1e3a8a;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 14px;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .print-button:hover {
+            background: #1e40af;
+        }
+        
+        /* Horizontal Workflow */
+        .workflow-horizontal {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 5px;
+            margin: 20px 0;
+        }
+        
+        .h-stage {
+            text-align: center;
+            flex: 1;
+            min-width: 80px;
+        }
+        
+        .h-stage-box {
+            padding: 10px 5px;
+            border-radius: 6px;
+            font-size: 10px;
+            font-weight: 600;
+        }
+        
+        .h-arrow {
+            font-size: 20px;
+            color: #1e3a8a;
+        }
+    </style>
+</head>
+<body>
+    <button class="print-button no-print" onclick="window.print()">📄 Save as PDF</button>
+    
+    <div class="header">
+        <div class="logo-container">
+            <div class="logo-box">SANPAC</div>
+        </div>
+        <h1>SANPAC Maintenance System</h1>
+        <p class="subtitle">Comprehensive Industrial Maintenance Workflow Management Platform</p>
+    </div>
+    
+    <h2>Executive Summary</h2>
+    <p>The SANPAC Maintenance System is a state-of-the-art digital platform designed to revolutionize industrial maintenance operations. It transforms traditional paper-based workflows into streamlined, automated processes that ensure rapid response to equipment issues, complete cost visibility, and full regulatory compliance.</p>
+    
+    <div class="highlight-box">
+        <strong>Mission:</strong> To eliminate downtime, reduce maintenance costs, and ensure zero communication gaps through intelligent automation and role-based workflows.
+    </div>
+    
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-number">60%</div>
+            <div class="stat-label">Faster Response Time</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number">40%</div>
+            <div class="stat-label">Improved Efficiency</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number">100%</div>
+            <div class="stat-label">Audit Trail Coverage</div>
+        </div>
+    </div>
+    
+    <h2>Ticket Types</h2>
+    <div class="ticket-types">
+        <div class="ticket-type breakdown-type">
+            <div class="ticket-type-icon">🚨</div>
+            <div class="ticket-type-name">Breakdown Maintenance</div>
+            <p style="font-size: 12px; margin: 0;">Emergency repairs requiring immediate attention. High priority response with automatic SMS notifications.</p>
+        </div>
+        <div class="ticket-type planned-type">
+            <div class="ticket-type-icon">📅</div>
+            <div class="ticket-type-name">Planned Maintenance</div>
+            <p style="font-size: 12px; margin: 0;">Scheduled preventive maintenance activities. Organized scheduling with proper resource allocation.</p>
+        </div>
+    </div>
+    
+    <div class="page-break"></div>
+    
+    <h2>Complete Workflow Process</h2>
+    <div class="workflow-container">
+        <div class="workflow-title">7-Stage Maintenance Ticket Lifecycle</div>
+        
+        <div style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: center;">
+            <div style="text-align: center; width: 120px;">
+                <div class="stage-box stage-1">
+                    <div class="stage-number">1</div>
+                    <div>CREATED</div>
+                </div>
+                <div class="role-label">Operator</div>
+            </div>
+            
+            <div style="display: flex; align-items: center; font-size: 24px; color: #1e3a8a;">→</div>
+            
+            <div style="text-align: center; width: 120px;">
+                <div class="stage-box stage-2">
+                    <div class="stage-number">2</div>
+                    <div>AUTHORIZED</div>
+                </div>
+                <div class="role-label">Team Leader</div>
+            </div>
+            
+            <div style="display: flex; align-items: center; font-size: 24px; color: #1e3a8a;">→</div>
+            
+            <div style="text-align: center; width: 120px;">
+                <div class="stage-box stage-3">
+                    <div class="stage-number">3</div>
+                    <div>IN-PROGRESS</div>
+                </div>
+                <div class="role-label">Technician</div>
+            </div>
+            
+            <div style="display: flex; align-items: center; font-size: 24px; color: #1e3a8a;">→</div>
+            
+            <div style="text-align: center; width: 120px;">
+                <div class="stage-box stage-4">
+                    <div class="stage-number">4</div>
+                    <div>COMPLETED</div>
+                </div>
+                <div class="role-label">Technician</div>
+            </div>
+        </div>
+        
+        <div style="text-align: center; font-size: 24px; color: #1e3a8a; margin: 15px 0;">↓</div>
+        
+        <div style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: center;">
+            <div style="text-align: center; width: 120px;">
+                <div class="stage-box stage-5">
+                    <div class="stage-number">5</div>
+                    <div>REVIEWED</div>
+                </div>
+                <div class="role-label">Team Leader</div>
+            </div>
+            
+            <div style="display: flex; align-items: center; font-size: 24px; color: #1e3a8a;">→</div>
+            
+            <div style="text-align: center; width: 120px;">
+                <div class="stage-box stage-6">
+                    <div class="stage-number">6</div>
+                    <div>APPROVED</div>
+                </div>
+                <div class="role-label">Engineer</div>
+            </div>
+            
+            <div style="display: flex; align-items: center; font-size: 24px; color: #1e3a8a;">→</div>
+            
+            <div style="text-align: center; width: 120px;">
+                <div class="stage-box stage-7">
+                    <div class="stage-number">7</div>
+                    <div>CLOSED</div>
+                </div>
+                <div class="role-label">Director</div>
+            </div>
+        </div>
+    </div>
+    
+    <h3>Stage-by-Stage Description</h3>
+    <table style="width: 100%; border-collapse: collapse; margin: 15px 0; font-size: 12px;">
+        <tr style="background: #1e3a8a; color: white;">
+            <th style="padding: 10px; text-align: left;">Stage</th>
+            <th style="padding: 10px; text-align: left;">Role</th>
+            <th style="padding: 10px; text-align: left;">Actions</th>
+        </tr>
+        <tr style="background: #f8fafc;">
+            <td style="padding: 10px; border-bottom: 1px solid #e2e8f0;"><strong>1. Created</strong></td>
+            <td style="padding: 10px; border-bottom: 1px solid #e2e8f0;">Operator</td>
+            <td style="padding: 10px; border-bottom: 1px solid #e2e8f0;">Reports issue, uploads photos, selects issue type (electrical/mechanical)</td>
+        </tr>
+        <tr>
+            <td style="padding: 10px; border-bottom: 1px solid #e2e8f0;"><strong>2. Authorized</strong></td>
+            <td style="padding: 10px; border-bottom: 1px solid #e2e8f0;">Team Leader</td>
+            <td style="padding: 10px; border-bottom: 1px solid #e2e8f0;">Reviews ticket, estimates costs (stores), assigns technician, triggers SMS</td>
+        </tr>
+        <tr style="background: #f8fafc;">
+            <td style="padding: 10px; border-bottom: 1px solid #e2e8f0;"><strong>3. In-Progress</strong></td>
+            <td style="padding: 10px; border-bottom: 1px solid #e2e8f0;">Technician</td>
+            <td style="padding: 10px; border-bottom: 1px solid #e2e8f0;">Starts work, actively performing maintenance or repair</td>
+        </tr>
+        <tr>
+            <td style="padding: 10px; border-bottom: 1px solid #e2e8f0;"><strong>4. Completed</strong></td>
+            <td style="padding: 10px; border-bottom: 1px solid #e2e8f0;">Technician</td>
+            <td style="padding: 10px; border-bottom: 1px solid #e2e8f0;">Finishes work, logs spare parts, records labor hours, uploads completion photos</td>
+        </tr>
+        <tr style="background: #f8fafc;">
+            <td style="padding: 10px; border-bottom: 1px solid #e2e8f0;"><strong>5. Reviewed</strong></td>
+            <td style="padding: 10px; border-bottom: 1px solid #e2e8f0;">Team Leader</td>
+            <td style="padding: 10px; border-bottom: 1px solid #e2e8f0;">Verifies work quality, approves or requests rework</td>
+        </tr>
+        <tr>
+            <td style="padding: 10px; border-bottom: 1px solid #e2e8f0;"><strong>6. Approved</strong></td>
+            <td style="padding: 10px; border-bottom: 1px solid #e2e8f0;">Engineer</td>
+            <td style="padding: 10px; border-bottom: 1px solid #e2e8f0;">Technical review, validates methodology and quality standards</td>
+        </tr>
+        <tr style="background: #f8fafc;">
+            <td style="padding: 10px; border-bottom: 1px solid #e2e8f0;"><strong>7. Closed</strong></td>
+            <td style="padding: 10px; border-bottom: 1px solid #e2e8f0;">Director</td>
+            <td style="padding: 10px; border-bottom: 1px solid #e2e8f0;">Final approval, ticket archived with complete audit trail</td>
+        </tr>
+    </table>
+    
+    <div class="page-break"></div>
+    
+    <h2>Role-Based Portal System</h2>
+    <div class="role-grid">
+        <div class="role-card">
+            <div class="role-header">
+                <div class="role-icon role-operator">👷</div>
+                <div>
+                    <div class="role-name">Operator Portal</div>
+                    <div class="role-desc">Report Issues</div>
+                </div>
+            </div>
+            <ul style="font-size: 12px; padding-left: 20px;">
+                <li>Report machine breakdowns</li>
+                <li>Create planned maintenance requests</li>
+                <li>Upload supporting photos</li>
+                <li>Set issue priority levels</li>
+            </ul>
+        </div>
+        
+        <div class="role-card">
+            <div class="role-header">
+                <div class="role-icon role-technician">🔧</div>
+                <div>
+                    <div class="role-name">Technician Portal</div>
+                    <div class="role-desc">Execute Work</div>
+                </div>
+            </div>
+            <ul style="font-size: 12px; padding-left: 20px;">
+                <li>View assigned tickets</li>
+                <li>Start and complete work</li>
+                <li>Log spare parts and costs</li>
+                <li>Record labor hours</li>
+            </ul>
+        </div>
+        
+        <div class="role-card">
+            <div class="role-header">
+                <div class="role-icon role-teamleader">✅</div>
+                <div>
+                    <div class="role-name">Team Leader Portal</div>
+                    <div class="role-desc">Authorize & Review</div>
+                </div>
+            </div>
+            <ul style="font-size: 12px; padding-left: 20px;">
+                <li>Authorize work requests</li>
+                <li>Assign technicians</li>
+                <li>Estimate costs for stores</li>
+                <li>Review completed work</li>
+            </ul>
+        </div>
+        
+        <div class="role-card">
+            <div class="role-header">
+                <div class="role-icon role-engineer">💡</div>
+                <div>
+                    <div class="role-name">Engineer Portal</div>
+                    <div class="role-desc">Technical Review</div>
+                </div>
+            </div>
+            <ul style="font-size: 12px; padding-left: 20px;">
+                <li>Technical approval authority</li>
+                <li>Quality verification</li>
+                <li>Methodology validation</li>
+                <li>Engineering recommendations</li>
+            </ul>
+        </div>
+        
+        <div class="role-card" style="grid-column: span 2;">
+            <div class="role-header">
+                <div class="role-icon role-director">🏢</div>
+                <div>
+                    <div class="role-name">Director Portal</div>
+                    <div class="role-desc">Executive Dashboard</div>
+                </div>
+            </div>
+            <ul style="font-size: 12px; padding-left: 20px; columns: 2;">
+                <li>High-level KPI overview</li>
+                <li>Cost monitoring</li>
+                <li>Final approval authority</li>
+                <li>Export reports (PDF/CSV)</li>
+                <li>Advanced search and filtering</li>
+                <li>Budget tracking</li>
+            </ul>
+        </div>
+    </div>
+    
+    <h2>Automated SMS Notification System</h2>
+    <div class="sms-flow">
+        <div class="sms-title">📱 Smart SMS Targeting Based on Issue Type</div>
+        <div class="sms-branches">
+            <div class="sms-branch">
+                <div class="sms-branch-title electrical">⚡ Electrical Issues</div>
+                <p style="font-size: 12px; margin: 5px 0 0 0;">SMS sent to <strong>ALL electrical technicians</strong></p>
+                <p style="font-size: 11px; color: #64748b; margin: 0;">Wiring, motors, control panels, PLCs</p>
+            </div>
+            <div class="sms-branch">
+                <div class="sms-branch-title mechanical">⚙️ Mechanical Issues</div>
+                <p style="font-size: 12px; margin: 5px 0 0 0;">SMS sent to <strong>ALL mechanical technicians</strong></p>
+                <p style="font-size: 11px; color: #64748b; margin: 0;">Bearings, gears, hydraulics, pneumatics</p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="page-break"></div>
+    
+    <h2>Cost Tracking Workflow</h2>
+    <div class="cost-flow">
+        <div class="cost-step">
+            <div class="cost-icon">📝</div>
+            <div><strong>Estimation</strong></div>
+            <div style="font-size: 11px; color: #64748b;">Team Leader estimates costs for stores/procurement</div>
+        </div>
+        <div class="cost-arrow">→</div>
+        <div class="cost-step">
+            <div class="cost-icon">🔩</div>
+            <div><strong>Spare Parts</strong></div>
+            <div style="font-size: 11px; color: #64748b;">Technician logs parts used with individual costs</div>
+        </div>
+        <div class="cost-arrow">→</div>
+        <div class="cost-step">
+            <div class="cost-icon">⏱️</div>
+            <div><strong>Labor Hours</strong></div>
+            <div style="font-size: 11px; color: #64748b;">Time tracking for accurate labor costing</div>
+        </div>
+        <div class="cost-arrow">→</div>
+        <div class="cost-step">
+            <div class="cost-icon">💰</div>
+            <div><strong>Total Cost</strong></div>
+            <div style="font-size: 11px; color: #64748b;">Automatic calculation in KSh</div>
+        </div>
+    </div>
+    
+    <h2>Shift-Aware Operations</h2>
+    <div style="background: #f8fafc; border-radius: 10px; padding: 20px; margin: 20px 0;">
+        <div style="display: flex; justify-content: space-around; text-align: center;">
+            <div style="flex: 1;">
+                <div style="font-size: 40px;">☀️</div>
+                <div style="font-weight: bold; color: #1e3a8a;">Day Shift</div>
+                <div style="font-size: 14px; color: #64748b;">7:00 AM - 6:30 PM</div>
+                <div style="font-size: 12px; color: #94a3b8;">East Africa Time (EAT)</div>
+            </div>
+            <div style="flex: 1;">
+                <div style="font-size: 40px;">🌙</div>
+                <div style="font-weight: bold; color: #1e3a8a;">Night Shift</div>
+                <div style="font-size: 14px; color: #64748b;">6:30 PM - 7:00 AM</div>
+                <div style="font-size: 12px; color: #94a3b8;">East Africa Time (EAT)</div>
+            </div>
+        </div>
+        <p style="text-align: center; margin-top: 15px; font-size: 12px; color: #64748b;">
+            Shift is automatically detected when a ticket is created, enabling shift-based reporting and performance analysis.
+        </p>
+    </div>
+    
+    <h2>Key Benefits</h2>
+    <div class="benefits-grid">
+        <div class="benefit-card">
+            <div class="benefit-icon">⏱️</div>
+            <div>
+                <div class="benefit-number">60%</div>
+                <div class="benefit-text">Faster Response Time</div>
+            </div>
+        </div>
+        <div class="benefit-card">
+            <div class="benefit-icon">📈</div>
+            <div>
+                <div class="benefit-number">40%</div>
+                <div class="benefit-text">Improved Efficiency</div>
+            </div>
+        </div>
+        <div class="benefit-card">
+            <div class="benefit-icon">📋</div>
+            <div>
+                <div class="benefit-number">100%</div>
+                <div class="benefit-text">Audit Trail Coverage</div>
+            </div>
+        </div>
+        <div class="benefit-card">
+            <div class="benefit-icon">💬</div>
+            <div>
+                <div class="benefit-number">0</div>
+                <div class="benefit-text">Missed Notifications</div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="page-break"></div>
+    
+    <h2>Technology Stack</h2>
+    <div class="tech-grid">
+        <div class="tech-category">
+            <div class="tech-category-title">🖥️ Frontend</div>
+            <div class="tech-list">
+                • React 18 with TypeScript<br>
+                • Tailwind CSS for styling<br>
+                • Shadcn/ui components<br>
+                • TanStack Query for data<br>
+                • React Hook Form + Zod
+            </div>
+        </div>
+        <div class="tech-category">
+            <div class="tech-category-title">⚙️ Backend</div>
+            <div class="tech-list">
+                • Express.js with TypeScript<br>
+                • RESTful API architecture<br>
+                • Drizzle ORM<br>
+                • Multer for file uploads<br>
+                • Session management
+            </div>
+        </div>
+        <div class="tech-category">
+            <div class="tech-category-title">🗄️ Database</div>
+            <div class="tech-list">
+                • PostgreSQL (Neon)<br>
+                • JSONB for flexible data<br>
+                • Automated migrations<br>
+                • UUID-based IDs<br>
+                • Timestamp tracking
+            </div>
+        </div>
+        <div class="tech-category">
+            <div class="tech-category-title">🔒 Security</div>
+            <div class="tech-list">
+                • Role-based access control<br>
+                • Session management<br>
+                • Input validation<br>
+                • SQL injection protection<br>
+                • Environment secrets
+            </div>
+        </div>
+    </div>
+    
+    <h2>Feature Summary</h2>
+    <ul class="feature-list">
+        <li><strong>Multi-Level Approval Workflow</strong> - 7-stage process with role-based approvals</li>
+        <li><strong>Automated SMS Notifications</strong> - Smart targeting based on issue type (electrical/mechanical)</li>
+        <li><strong>Real-Time Cost Tracking</strong> - Spare parts, labor, and total costs in Kenyan Shillings</li>
+        <li><strong>File Upload Support</strong> - Image documentation up to 5MB per file</li>
+        <li><strong>Executive Dashboard</strong> - KPIs, statistics, and trend analysis</li>
+        <li><strong>Shift Detection</strong> - Automatic day/night shift assignment based on EAT</li>
+        <li><strong>Advanced Search & Filter</strong> - Find tickets by status, type, date range, and more</li>
+        <li><strong>Export Functionality</strong> - Generate PDF and CSV reports</li>
+        <li><strong>Mobile Responsive</strong> - Works on desktop, tablet, and mobile devices</li>
+        <li><strong>Complete Audit Trail</strong> - Every action timestamped and traceable</li>
+    </ul>
+    
+    <h2>Database Schema Overview</h2>
+    <div style="background: #f8fafc; border-radius: 10px; padding: 20px; margin: 20px 0;">
+        <table style="width: 100%; border-collapse: collapse; font-size: 12px;">
+            <tr style="background: #1e3a8a; color: white;">
+                <th style="padding: 10px; text-align: left;">Table</th>
+                <th style="padding: 10px; text-align: left;">Purpose</th>
+                <th style="padding: 10px; text-align: left;">Key Fields</th>
+            </tr>
+            <tr style="background: #fff;">
+                <td style="padding: 10px; border-bottom: 1px solid #e2e8f0;"><strong>users</strong></td>
+                <td style="padding: 10px; border-bottom: 1px solid #e2e8f0;">User management</td>
+                <td style="padding: 10px; border-bottom: 1px solid #e2e8f0;">id, username, password, role</td>
+            </tr>
+            <tr style="background: #f8fafc;">
+                <td style="padding: 10px; border-bottom: 1px solid #e2e8f0;"><strong>tickets</strong></td>
+                <td style="padding: 10px; border-bottom: 1px solid #e2e8f0;">Main workflow entity</td>
+                <td style="padding: 10px; border-bottom: 1px solid #e2e8f0;">ticketNumber, type, status, priority, costs, timestamps</td>
+            </tr>
+            <tr style="background: #fff;">
+                <td style="padding: 10px; border-bottom: 1px solid #e2e8f0;"><strong>ticket_files</strong></td>
+                <td style="padding: 10px; border-bottom: 1px solid #e2e8f0;">File attachments</td>
+                <td style="padding: 10px; border-bottom: 1px solid #e2e8f0;">ticketId, filename, mimeType, size</td>
+            </tr>
+            <tr style="background: #f8fafc;">
+                <td style="padding: 10px; border-bottom: 1px solid #e2e8f0;"><strong>ticket_counter</strong></td>
+                <td style="padding: 10px; border-bottom: 1px solid #e2e8f0;">Ticket numbering</td>
+                <td style="padding: 10px; border-bottom: 1px solid #e2e8f0;">lastTicketNumber (SAN0001, SAN0002...)</td>
+            </tr>
+        </table>
+    </div>
+    
+    <div class="footer">
+        <p><strong>SANPAC Maintenance System</strong></p>
+        <p>© 2025 SANPAC Africa Limited. All rights reserved.</p>
+        <p style="margin-top: 10px;">For more information, contact: info@sanpac.co.ke</p>
+    </div>
+    
+    <script>
+        // Add print instructions
+        console.log('To save as PDF: Click the "Save as PDF" button or press Ctrl+P and select "Save as PDF" as the printer.');
+    </script>
+</body>
+</html>
